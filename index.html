@@ -1,0 +1,223 @@
+<!DOCTYPE html>
+<html lang="ka">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>ვაჩეს უყვარხარ</title>
+  <style>
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+
+    body {
+      font-family: "Segoe UI", "Noto Sans Georgian", Tahoma, Geneva, Verdana, sans-serif;
+      min-height: 100vh;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      padding: 24px 14px;
+      overflow: hidden;
+      color: #fff;
+      position: relative;
+      background: #2b0914;
+    }
+
+    .bg-photo {
+      position: fixed;
+      inset: 0;
+      background:
+        linear-gradient(rgba(43, 9, 20, 0.58), rgba(43, 9, 20, 0.68)),
+        url("https://upload.wikimedia.org/wikipedia/commons/8/8d/Zichy%2C_Mih%C3%A1ly._Illustrations_to_%27The_Knight_in_the_Panther%27s_Skin%27._1888_29.jpg?utm_source=en.wikipedia.org&utm_campaign=index&utm_content=original")
+        center / cover no-repeat;
+      filter: blur(2px) saturate(1.1);
+      z-index: 0;
+    }
+
+    .love-bg {
+      position: fixed;
+      inset: 0;
+      z-index: 1;
+      pointer-events: none;
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      grid-template-rows: repeat(5, 1fr);
+      place-items: center;
+      padding: 18px;
+    }
+
+    .love-bg span {
+      font-size: clamp(18px, 3vw, 34px);
+      font-weight: 800;
+      color: rgba(255, 255, 255, 0.34);
+      letter-spacing: 0.06em;
+      transform: rotate(-12deg);
+      user-select: none;
+    }
+
+    .card {
+      position: relative;
+      z-index: 2;
+      width: 100%;
+      max-width: 480px;
+      padding: 36px 26px;
+      border-radius: 28px;
+      background: rgba(34, 8, 17, 0.72);
+      backdrop-filter: blur(10px);
+      border: 1.5px solid rgba(255, 255, 255, 0.35);
+      box-shadow: 0 24px 60px rgba(0, 0, 0, 0.45);
+      text-align: center;
+    }
+
+    .hero-love {
+      font-size: clamp(32px, 7vw, 52px);
+      font-weight: 900;
+      line-height: 1.15;
+      color: #ffffff;
+      text-shadow: 0 6px 26px rgba(255, 77, 109, 0.7);
+      margin-bottom: 24px;
+    }
+
+    .timer-box {
+      background: rgba(255, 255, 255, 0.12);
+      border: 1px solid rgba(255, 255, 255, 0.28);
+      border-radius: 20px;
+      padding: 14px 12px;
+      margin-bottom: 18px;
+    }
+
+    .timer-label {
+      font-size: 13px;
+      color: #ffffff;
+      margin-bottom: 10px;
+      font-weight: 700;
+    }
+
+    .timer-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 8px;
+    }
+
+    .timer-cell {
+      background: rgba(255, 255, 255, 0.16);
+      border-radius: 14px;
+      padding: 10px 4px;
+    }
+
+    .timer-num {
+      display: block;
+      font-size: 20px;
+      font-weight: 800;
+      color: #fff;
+    }
+
+    .timer-unit {
+      font-size: 11px;
+      color: rgba(255, 255, 255, 0.85);
+    }
+
+    .rain-btn {
+      width: 100%;
+      padding: 14px 18px;
+      border: 1.5px solid rgba(255, 255, 255, 0.45);
+      border-radius: 18px;
+      background: linear-gradient(135deg, rgba(255, 77, 109, 0.9), rgba(201, 24, 74, 0.9));
+      color: #ffffff;
+      font-size: 16px;
+      font-weight: 800;
+      cursor: pointer;
+      transition: transform 0.2s ease, box-shadow 0.2s ease;
+    }
+
+    .rain-btn:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 12px 28px rgba(255, 77, 109, 0.38);
+    }
+
+    .falling-heart {
+      position: fixed;
+      top: -30px;
+      z-index: 3;
+      pointer-events: none;
+      animation: fall linear forwards;
+      filter: drop-shadow(0 4px 8px rgba(0, 0, 0, 0.28));
+    }
+
+    @keyframes fall {
+      to {
+        transform: translateY(110vh) rotate(360deg);
+        opacity: 0.15;
+      }
+    }
+
+    @media (max-width: 480px) {
+      .love-bg {
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+        grid-template-rows: repeat(7, 1fr);
+      }
+
+      .card {
+        padding: 28px 18px;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="bg-photo"></div>
+
+  <div class="love-bg" aria-hidden="true">
+    <span>სიყვარული</span><span>Love</span><span>სიყვარული</span><span>Love</span>
+    <span>Love</span><span>სიყვარული</span><span>Love</span><span>სიყვარული</span>
+    <span>სიყვარული</span><span>Love</span><span>სიყვარული</span><span>Love</span>
+    <span>Love</span><span>სიყვარული</span><span>Love</span><span>სიყვარული</span>
+    <span>სიყვარული</span><span>Love</span><span>სიყვარული</span><span>Love</span>
+  </div>
+
+  <main class="card">
+    <h1 class="hero-love">ვაჩეს უყვარხარ</h1>
+
+    <section class="timer-box" aria-label="ჩვენი დრო">
+      <div class="timer-label">ჩვენ ერთად ვართ</div>
+      <div class="timer-grid">
+        <div class="timer-cell"><span class="timer-num" id="days">365</span><span class="timer-unit">დღე</span></div>
+        <div class="timer-cell"><span class="timer-num" id="hours">0</span><span class="timer-unit">საათი</span></div>
+        <div class="timer-cell"><span class="timer-num" id="minutes">1</span><span class="timer-unit">წუთი</span></div>
+        <div class="timer-cell"><span class="timer-num" id="seconds">0</span><span class="timer-unit">წამი</span></div>
+      </div>
+    </section>
+
+    <button class="rain-btn" type="button" id="loveButton">გულების წვიმა 💕</button>
+  </main>
+
+  <script>
+    const startDate = new Date("2025-12-24T00:00:00");
+
+    function updateTimer() {
+      const difference = Math.max(0, Date.now() - startDate.getTime());
+      const totalSeconds = Math.floor(difference / 1000);
+
+      document.getElementById("days").textContent = Math.floor(totalSeconds / 86400);
+      document.getElementById("hours").textContent = Math.floor((totalSeconds % 86400) / 3600);
+      document.getElementById("minutes").textContent = Math.floor((totalSeconds % 3600) / 60);
+      document.getElementById("seconds").textContent = totalSeconds % 60;
+    }
+
+    function rainHearts() {
+      for (let i = 0; i < 28; i++) {
+        const heart = document.createElement("span");
+        heart.className = "falling-heart";
+        heart.textContent = i % 3 === 0 ? "💖" : i % 2 === 0 ? "💕" : "❤️";
+        heart.style.left = Math.random() * 100 + "vw";
+        heart.style.fontSize = 18 + Math.random() * 24 + "px";
+        heart.style.animationDuration = 2 + Math.random() * 3 + "s";
+        heart.style.animationDelay = Math.random() * 0.8 + "s";
+        document.body.appendChild(heart);
+
+        heart.addEventListener("animationend", () => heart.remove());
+      }
+    }
+
+    updateTimer();
+    setInterval(updateTimer, 1000);
+    document.getElementById("loveButton").addEventListener("click", rainHearts);
+  </script>
+</body>
+</html>
